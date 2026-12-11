@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:echoreader_flutter/app/app.dart';
 import 'package:echoreader_flutter/app/app_dependencies.dart';
 import 'package:echoreader_flutter/features/library/presentation/controllers/library_controller.dart';
+import 'package:echoreader_flutter/features/library/presentation/controllers/document_controller.dart';
 
 void main() {
   final dependencies = AppDependencies();
@@ -14,5 +15,15 @@ void main() {
     deleteBook: dependencies.deleteBook,
   );
 
-  runApp(EchoReaderApp(libraryController: libraryController));
+  final documentController = DocumentController(
+    getDocumentsForBook: dependencies.getDocumentsForBook,
+    documentImportService: dependencies.documentImportService,
+  );
+
+  runApp(
+    EchoReaderApp(
+      libraryController: libraryController,
+      documentController: documentController,
+    ),
+  );
 }

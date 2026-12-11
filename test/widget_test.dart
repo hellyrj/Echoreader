@@ -2,12 +2,17 @@ import 'package:flutter_test/flutter_test.dart';
 
 import 'package:echoreader_flutter/app/app.dart';
 import 'package:echoreader_flutter/features/library/domain/entities/book.dart';
+import 'package:echoreader_flutter/features/library/domain/entities/book_document.dart';
 import 'package:echoreader_flutter/features/library/domain/repositories/book_repository.dart';
+import 'package:echoreader_flutter/features/library/domain/repositories/document_repository.dart';
 import 'package:echoreader_flutter/features/library/application/use_cases/add_book.dart';
 import 'package:echoreader_flutter/features/library/application/use_cases/delete_book.dart';
 import 'package:echoreader_flutter/features/library/application/use_cases/get_all_books.dart';
+import 'package:echoreader_flutter/features/library/application/use_cases/get_documents_for_book.dart';
 import 'package:echoreader_flutter/features/library/application/use_cases/update_book.dart';
 import 'package:echoreader_flutter/features/library/presentation/controllers/library_controller.dart';
+import 'package:echoreader_flutter/features/library/presentation/controllers/document_controller.dart';
+import 'package:echoreader_flutter/features/library/application/services/document_import_service.dart';
 
 class FakeBookRepository implements BookRepository {
   @override
@@ -26,22 +31,53 @@ class FakeBookRepository implements BookRepository {
   Future<void> deleteBook(int id) async {}
 }
 
+class FakeDocumentImportService implements DocumentImportService {
+  @override
+  Future<BookDocument?> importDocument({required int bookId}) async {
+    return null;
+  }
+}
+
+class FakeDocumentRepository implements DocumentRepository {
+  @override
+  Future<List<BookDocument>> getDocumentsForBook(int bookId) async => [];
+
+  @override
+  Future<BookDocument?> getDocumentById(int id) async => null;
+
+  @override
+  Future<BookDocument> addDocument(BookDocument document) async => document;
+
+  @override
+  Future<void> deleteDocument(int id) async {}
+}
+
 void main() {
   testWidgets('Echoreader displays the empty library state', (
     WidgetTester tester,
   ) async {
-    final repository = FakeBookRepository();
+    final bookRepository = FakeBookRepository();
+    final documentRepository = FakeDocumentRepository();
 
-    final controller = LibraryController(
-      getAllBooks: GetAllBooks(repository),
-      addBook: AddBook(repository),
-      updateBook: UpdateBook(repository),
-      deleteBook: DeleteBook(repository),
+    final libraryController = LibraryController(
+      getAllBooks: GetAllBooks(bookRepository),
+      addBook: AddBook(bookRepository),
+      updateBook: UpdateBook(bookRepository),
+      deleteBook: DeleteBook(bookRepository),
     );
 
-    await tester.pumpWidget(EchoReaderApp(libraryController: controller));
+    final documentController = DocumentController(
+      getDocumentsForBook: GetDocumentsForBook(documentRepository),
+      documentImportService: FakeDocumentImportService(),
+    );
 
-    // Allow the asynchronous loading operation to complete.
+    await tester.pumpWidget(
+      EchoReaderApp(
+        libraryController: libraryController,
+        documentController: documentController,
+      ),
+    );
+
     await tester.pump();
     await tester.pump();
 

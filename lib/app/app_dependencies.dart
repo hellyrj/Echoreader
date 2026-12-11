@@ -11,6 +11,9 @@ import '../features/library/application/use_cases/add_document.dart';
 import '../features/library/application/use_cases/get_documents_for_book.dart';
 import '../features/library/application/use_cases/get_document_by_id.dart';
 import '../features/library/application/use_cases/delete_document.dart';
+import '../core/storage/document_picker_service.dart';
+import '../core/storage/document_storage_service.dart';
+import '../features/library/application/services/document_import_service.dart';
 
 class AppDependencies {
   late final BookRepository bookRepository;
@@ -27,6 +30,10 @@ class AppDependencies {
   late final GetDocumentById getDocumentById;
   late final DeleteDocument deleteDocument;
 
+  late final DocumentPickerService documentPickerService;
+  late final DocumentStorageService documentStorageService;
+  late final DocumentImportService documentImportService;
+
   AppDependencies() {
     bookRepository = BookRepositoryImpl();
 
@@ -42,5 +49,14 @@ class AppDependencies {
     getDocumentsForBook = GetDocumentsForBook(documentRepository);
     getDocumentById = GetDocumentById(documentRepository);
     deleteDocument = DeleteDocument(documentRepository);
+
+    documentPickerService = DocumentPickerService();
+    documentStorageService = DocumentStorageService();
+
+    documentImportService = DocumentImportService(
+      pickerService: documentPickerService,
+      storageService: documentStorageService,
+      addDocument: addDocument,
+    );
   }
 }

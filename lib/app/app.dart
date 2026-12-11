@@ -1,12 +1,18 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../features/library/presentation/controllers/library_controller.dart';
+import '../features/library/presentation/controllers/document_controller.dart';
 import '../features/library/presentation/screens/library_screen.dart';
 
 class EchoReaderApp extends StatefulWidget {
   final LibraryController libraryController;
+  final DocumentController documentController;
 
-  const EchoReaderApp({super.key, required this.libraryController});
+  const EchoReaderApp({
+    super.key,
+    required this.libraryController,
+    required this.documentController,
+  });
 
   @override
   State<EchoReaderApp> createState() => _EchoReaderAppState();
@@ -16,6 +22,7 @@ class _EchoReaderAppState extends State<EchoReaderApp> {
   @override
   void dispose() {
     widget.libraryController.dispose();
+    widget.documentController.dispose();
     super.dispose();
   }
 
@@ -28,7 +35,10 @@ class _EchoReaderAppState extends State<EchoReaderApp> {
         useMaterial3: true,
         colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFFE8A0BF)),
       ),
-      home: LibraryScreen(controller: widget.libraryController),
+      home: LibraryScreen(
+        controller: widget.libraryController,
+        documentController: widget.documentController,
+      ),
     );
   }
 }

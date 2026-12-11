@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../controllers/document_controller.dart';
+import 'book_details_screen.dart';
 import '../../domain/entities/book.dart';
 import 'add_book_screen.dart';
 import '../widgets/book_card.dart';
@@ -7,8 +9,13 @@ import '../controllers/library_controller.dart';
 
 class LibraryScreen extends StatefulWidget {
   final LibraryController controller;
+  final DocumentController documentController;
 
-  const LibraryScreen({super.key, required this.controller});
+  const LibraryScreen({
+    super.key,
+    required this.controller,
+    required this.documentController,
+  });
 
   @override
   State<LibraryScreen> createState() => _LibraryScreenState();
@@ -78,6 +85,7 @@ class _LibraryScreenState extends State<LibraryScreen> {
 
         return BookCard(
           book: book,
+          onTap: () => _openBookDetails(book),
           onEdit: () => _editBook(book),
           onDelete: () => _deleteBook(book),
         );
@@ -91,6 +99,18 @@ class _LibraryScreenState extends State<LibraryScreen> {
       MaterialPageRoute(
         builder: (context) =>
             AddBookScreen(controller: widget.controller, initialBook: book),
+      ),
+    );
+  }
+
+  Future<void> _openBookDetails(Book book) async {
+    await Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (context) => BookDetailsScreen(
+          book: book,
+          documentController: widget.documentController,
+        ),
       ),
     );
   }
