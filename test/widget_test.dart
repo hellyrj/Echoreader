@@ -14,6 +14,13 @@ import 'package:echoreader_flutter/features/library/presentation/controllers/lib
 import 'package:echoreader_flutter/features/library/presentation/controllers/document_controller.dart';
 import 'package:echoreader_flutter/features/library/application/services/document_import_service.dart';
 
+import 'dart:io';
+
+import 'package:echoreader_flutter/core/storage/document_storage_service.dart';
+import 'package:echoreader_flutter/features/library/application/use_cases/get_document_by_id.dart';
+import 'package:echoreader_flutter/features/reader/application/use_cases/open_document.dart';
+import 'package:echoreader_flutter/features/reader/presentation/controllers/reader_controller.dart';
+
 class FakeBookRepository implements BookRepository {
   @override
   Future<List<Book>> getAllBooks() async => [];
@@ -80,10 +87,20 @@ void main() {
       documentImportService: FakeDocumentImportService(),
     );
 
+    final readerController = ReaderController(
+      openDocument: OpenDocument(
+        getDocumentById: GetDocumentById(documentRepository),
+        storageService: DocumentStorageService(
+          directoryProvider: () async => Directory.systemTemp,
+        ),
+      ),
+    );
+
     await tester.pumpWidget(
       EchoReaderApp(
         libraryController: libraryController,
         documentController: documentController,
+        readerController: readerController,
       ),
     );
 

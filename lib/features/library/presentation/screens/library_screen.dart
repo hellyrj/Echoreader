@@ -6,15 +6,18 @@ import '../../domain/entities/book.dart';
 import 'add_book_screen.dart';
 import '../widgets/book_card.dart';
 import '../controllers/library_controller.dart';
+import '../../../reader/presentation/controllers/reader_controller.dart';
 
 class LibraryScreen extends StatefulWidget {
   final LibraryController controller;
   final DocumentController documentController;
+  final ReaderController readerController;
 
   const LibraryScreen({
     super.key,
     required this.controller,
     required this.documentController,
+    required this.readerController,
   });
 
   @override
@@ -110,6 +113,7 @@ class _LibraryScreenState extends State<LibraryScreen> {
         builder: (context) => BookDetailsScreen(
           book: book,
           documentController: widget.documentController,
+          readerController: widget.readerController,
         ),
       ),
     );

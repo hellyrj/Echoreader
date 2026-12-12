@@ -21,10 +21,13 @@ void main() {
     documentImportService: dependencies.documentImportService,
   );
 
+  final readerController = dependencies.readerController;
+
   runApp(
     EchoReaderApp(
       libraryController: libraryController,
       documentController: documentController,
+      readerController: readerController,
     ),
   );
 }

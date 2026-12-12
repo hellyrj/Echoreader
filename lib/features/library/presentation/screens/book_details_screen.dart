@@ -6,14 +6,19 @@ import '../controllers/document_controller.dart';
 import '../../domain/entities/book.dart';
 import '../../domain/entities/book_document.dart';
 
+import '../../../reader/presentation/controllers/reader_controller.dart';
+import '../../../reader/presentation/screens/reader_screen.dart';
+
 class BookDetailsScreen extends StatefulWidget {
   final Book book;
   final DocumentController documentController;
+  final ReaderController readerController;
 
   const BookDetailsScreen({
     super.key,
     required this.book,
     required this.documentController,
+    required this.readerController,
   });
 
   @override
@@ -52,6 +57,20 @@ class _BookDetailsScreenState extends State<BookDetailsScreen> {
     } catch (_) {
       // The controller stores the error for the UI to display.
     }
+  }
+
+  void _openDocument(BookDocument document) {
+    if (document.id == null) return;
+
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (context) => ReaderScreen(
+          documentId: document.id!,
+          readerController: widget.readerController,
+        ),
+      ),
+    );
   }
 
   String _formatFileSize(int bytes) {
@@ -132,6 +151,7 @@ class _BookDetailsScreenState extends State<BookDetailsScreen> {
 
     return Card(
       child: ListTile(
+        onTap: () => _openDocument(document),
         leading: Icon(isPdf ? Icons.picture_as_pdf : Icons.menu_book, size: 32),
         title: Text(fileName, maxLines: 2, overflow: TextOverflow.ellipsis),
         subtitle: Text(

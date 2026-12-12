@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../features/reader/presentation/controllers/reader_controller.dart';
 import '../features/library/presentation/controllers/library_controller.dart';
 import '../features/library/presentation/controllers/document_controller.dart';
 import '../features/library/presentation/screens/library_screen.dart';
@@ -7,11 +8,13 @@ import '../features/library/presentation/screens/library_screen.dart';
 class EchoReaderApp extends StatefulWidget {
   final LibraryController libraryController;
   final DocumentController documentController;
+  final ReaderController readerController;
 
   const EchoReaderApp({
     super.key,
     required this.libraryController,
     required this.documentController,
+    required this.readerController,
   });
 
   @override
@@ -23,6 +26,7 @@ class _EchoReaderAppState extends State<EchoReaderApp> {
   void dispose() {
     widget.libraryController.dispose();
     widget.documentController.dispose();
+    widget.readerController.dispose();
     super.dispose();
   }
 
@@ -38,6 +42,7 @@ class _EchoReaderAppState extends State<EchoReaderApp> {
       home: LibraryScreen(
         controller: widget.libraryController,
         documentController: widget.documentController,
+        readerController: widget.readerController,
       ),
     );
   }

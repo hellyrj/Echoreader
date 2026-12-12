@@ -15,6 +15,8 @@ import '../core/storage/document_picker_service.dart';
 import '../core/storage/document_storage_service.dart';
 import '../features/library/application/services/document_import_service.dart';
 import '../features/library/application/services/book_import_service.dart';
+import '../features/reader/application/use_cases/open_document.dart';
+import '../features/reader/presentation/controllers/reader_controller.dart';
 
 class AppDependencies {
   late final BookRepository bookRepository;
@@ -36,6 +38,9 @@ class AppDependencies {
   late final DocumentImportService documentImportService;
   late final BookImportService bookImportService;
 
+  late final OpenDocument openDocument;
+  late final ReaderController readerController;
+
   AppDependencies() {
     bookRepository = BookRepositoryImpl();
 
@@ -54,6 +59,13 @@ class AppDependencies {
 
     documentPickerService = DocumentPickerService();
     documentStorageService = DocumentStorageService();
+
+    openDocument = OpenDocument(
+      getDocumentById: getDocumentById,
+      storageService: documentStorageService,
+    );
+
+    readerController = ReaderController(openDocument: openDocument);
 
     documentImportService = DocumentImportService(
       pickerService: documentPickerService,
