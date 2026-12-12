@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-
+import 'package:echoreader_flutter/features/library/application/services/book_import_service.dart';
 import 'package:echoreader_flutter/app/app.dart';
 import 'package:echoreader_flutter/features/library/domain/entities/book.dart';
 import 'package:echoreader_flutter/features/library/domain/entities/book_document.dart';
@@ -52,6 +52,14 @@ class FakeDocumentRepository implements DocumentRepository {
   Future<void> deleteDocument(int id) async {}
 }
 
+class FakeBookImportService implements BookImportService {
+  @override
+  Future<Book?> importBook() async => null;
+
+  @override
+  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
+}
+
 void main() {
   testWidgets('Echoreader displays the empty library state', (
     WidgetTester tester,
@@ -64,6 +72,7 @@ void main() {
       addBook: AddBook(bookRepository),
       updateBook: UpdateBook(bookRepository),
       deleteBook: DeleteBook(bookRepository),
+      bookImportService: FakeBookImportService(),
     );
 
     final documentController = DocumentController(

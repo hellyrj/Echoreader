@@ -13,6 +13,7 @@ void main() {
     addBook: dependencies.addBook,
     updateBook: dependencies.updateBook,
     deleteBook: dependencies.deleteBook,
+    bookImportService: dependencies.bookImportService,
   );
 
   final documentController = DocumentController(

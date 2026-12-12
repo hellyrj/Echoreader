@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-
+import 'package:echoreader_flutter/features/library/application/services/book_import_service.dart';
 import 'package:echoreader_flutter/features/library/domain/entities/book.dart';
 import 'package:echoreader_flutter/features/library/domain/repositories/book_repository.dart';
 import 'package:echoreader_flutter/features/library/application/use_cases/add_book.dart';
@@ -72,6 +72,16 @@ class FakeBookRepository implements BookRepository {
   }
 }
 
+class FakeBookImportService implements BookImportService {
+  @override
+  Future<Book?> importBook() async {
+    return null;
+  }
+
+  @override
+  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
+}
+
 void main() {
   late FakeBookRepository repository;
   late LibraryController controller;
@@ -84,6 +94,7 @@ void main() {
       addBook: AddBook(repository),
       updateBook: UpdateBook(repository),
       deleteBook: DeleteBook(repository),
+      bookImportService: FakeBookImportService(),
     );
   });
 

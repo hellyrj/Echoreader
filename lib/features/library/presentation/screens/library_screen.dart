@@ -115,6 +115,28 @@ class _LibraryScreenState extends State<LibraryScreen> {
     );
   }
 
+  Future<void> _importBook() async {
+    try {
+      final imported = await widget.controller.importBook();
+
+      if (!mounted || !imported) return;
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Book imported successfully.')),
+      );
+    } catch (_) {
+      if (!mounted) return;
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            widget.controller.errorMessage ?? 'Failed to import book.',
+          ),
+        ),
+      );
+    }
+  }
+
   Future<void> _deleteBook(Book book) async {
     final confirmed = await showDialog<bool>(
       context: context,
@@ -163,20 +185,37 @@ class _LibraryScreenState extends State<LibraryScreen> {
       animation: widget.controller,
       builder: (context, child) {
         return Scaffold(
-          appBar: AppBar(title: const Text('My Library')),
+          appBar: AppBar(
+            title: const Text('My Library'),
+            actions: [
+              IconButton(
+                tooltip: 'Add Book Manually',
+                icon: const Icon(Icons.add),
+                onPressed: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) =>
+                          AddBookScreen(controller: widget.controller),
+                    ),
+                  );
+                },
+              ),
+            ],
+          ),
           body: _buildBody(),
           floatingActionButton: FloatingActionButton.extended(
-            onPressed: () {
-              Navigator.push(
-                context,
-                MaterialPageRoute(
-                  builder: (context) =>
-                      AddBookScreen(controller: widget.controller),
-                ),
-              );
-            },
-            icon: const Icon(Icons.add),
-            label: const Text('Add Book'),
+            onPressed: widget.controller.isImporting ? null : _importBook,
+            icon: widget.controller.isImporting
+                ? const SizedBox(
+                    width: 20,
+                    height: 20,
+                    child: CircularProgressIndicator(strokeWidth: 2),
+                  )
+                : const Icon(Icons.upload_file),
+            label: Text(
+              widget.controller.isImporting ? 'Importing...' : 'Import Book',
+            ),
           ),
         );
       },
